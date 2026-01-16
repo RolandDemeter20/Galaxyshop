@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Adatbeviteli urlap</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        .bemenetmezo {
+            margin-right: 10px;
+            padding: 5px;
+        }
+
+        .adatmegjelenito {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Adatbeviteli urlap</h2>
+
+    <input type="text" id="nevmezo" placeholder="Add meg a neved" class="bemenetmezo">
+    <input type="number" id="kormezo" placeholder="Eletkor" min="0" class="bemenetmezo">
+    <button onclick="adatmentes()">Mentes</button>
+
+    <div class="adatmegjelenito" id="nevmegjelenit"></div>
+    <div class="adatmegjelenito" id="kormegjelenit"></div>
+    <div class="adatmegjelenito" id="udvozlomegjelenit"></div>
+
+    <script>
+        // adatmodell
+        const felhasznaloadatok = {
+            nev: "",
+            kor: 0
+        };
+
+        // nev megjelenit
+        function nevmegjelenit() {
+            const nevelm = document.getElementById("nevmegjelenit");
+            nevelm.innerText = "Nev: " + felhasznaloadatok.nev;
+        }
+
+        // eletkor 
+        function kormegjelenit() {
+            const korelm = document.getElementById("kormegjelenit");
+            korelm.innerText = "Eletkor: " + felhasznaloadatok.kor;
+        }
+
+        // udvozlo szoveg
+        function udvozlomegjelenit() {
+            const udvozloem = document.getElementById("udvozlomegjelenit");
+            udvozloem.innerText = 
+                "Szia " + felhasznaloadatok.nev + 
+                ", " + felhasznaloadatok.kor + " eves vagy!";
+        }
+
+        // osszes adat megjelen
+        function osszesadatmegjelenit() {
+            nevmegjelenit();
+            kormegjelenit();
+            udvozlomegjelenit();
+        }
+
+        // adat mentes frissites
+        function adatmentes() {
+            const beirtnev = document.getElementById("nevmezo").value.trim();
+            const beirtkor = document.getElementById("kormezo").value;
+
+            // ellenorzes a hianyzo adatokra
+            if (beirtnev === "" || beirtkor === "" || Number(beirtkor) <= 0) {
+                alert("Kerlek add meg a nevet es egy pozitiv eletkort!");
+                return;
+            }
+
+            // adatok frissitese
+            felhasznaloadatok.nev = beirtnev;
+            felhasznaloadatok.kor = Number(beirtkor);
+
+            // megjelenites 
+            osszesadatmegjelenit();
+        }
+    </script>
+
+</body>
+</html>
